@@ -1,0 +1,14 @@
+M	PROGRESS.md
+M	src/components/HandsFree.tsx
+A	src/components/Variants.tsx
+M	src/lib/autoDelivery.ts
+M	src/lib/upgrade.ts
+M	src/lib/utterance.ts
+M	src/lib/voice.ts
+A	src/lib/voiceSafety.ts
+M	src/pages/Customers.tsx
+M	src/pages/Deliveries.tsx
+M	src/test/delivery-entry.test.tsx
+A	supabase/migrations/014_voice.sql
+A	tests/benchmark.mjs
+A	tests/safety.test.ts

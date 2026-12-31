@@ -1,0 +1,12 @@
+M	PROGRESS.md
+A	src/components/Recovery.tsx
+M	src/index.css
+M	src/lib/balances.ts
+M	src/lib/dashboard.ts
+M	src/lib/offline.ts
+M	src/lib/upgrade.ts
+M	src/main.tsx
+M	src/pages/CustomerAccount.tsx
+M	src/pages/Customers.tsx
+M	src/pages/Deliveries.tsx
+M	src/pages/Stock.tsx

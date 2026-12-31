@@ -1,0 +1,17 @@
+M	PROGRESS.md
+M	src/components/DeliveryReview.tsx
+A	src/components/Operations.tsx
+A	src/components/RouteSettings.tsx
+M	src/lib/acctData.ts
+M	src/lib/acctMap.ts
+M	src/lib/billing.ts
+A	src/lib/export.ts
+M	src/lib/monthlyReport.ts
+M	src/lib/upgrade.ts
+M	src/pages/CustomerAccount.tsx
+M	src/pages/Customers.tsx
+M	src/pages/Deliveries.tsx
+M	src/pages/Reports.tsx
+A	supabase/migrations/016_operations.sql
+A	supabase/tests/upgrade_summary.sql
+M	tests/offline.test.ts

@@ -1,0 +1,9 @@
+M	AUTH_SETUP.md
+A	CHANGED-FILES.txt
+A	DEPLOYMENT.md
+M	PROGRESS.md
+M	README.md
+A	VERIFICATION.md
+M	release/postgresql.txt
+A	supabase/checks/reconcile.sql
+M	supabase/tests/verify-upgrade.sh

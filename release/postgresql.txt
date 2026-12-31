@@ -1,0 +1,184 @@
+waiting for server to start.... done
+server started
+ business_id | customers 
+-------------+-----------
+(0 rows)
+
+ business_id | plans | special_plans 
+-------------+-------+---------------
+(0 rows)
+
+ business_id | status | stops 
+-------------+--------+-------
+(0 rows)
+
+ business_id | unit | lines | quantity | sales_paise 
+-------------+------+-------+----------+-------------
+(0 rows)
+
+ business_id | status | bills | billed_paise 
+-------------+--------+-------+--------------
+(0 rows)
+
+ business_id | payments | received_paise 
+-------------+----------+----------------
+(0 rows)
+
+ business_id | product_id | allocations | available 
+-------------+------------+-------------+-----------
+(0 rows)
+
+ business_id | customer_id | product_id | first_id | start_date | end_date | custom_price | price_paise | second_id | start_date | end_date | custom_price | price_paise 
+-------------+-------------+------------+----------+------------+----------+--------------+-------------+-----------+------------+----------+--------------+-------------
+(0 rows)
+
+ business_id | id 
+-------------+----
+(0 rows)
+
+ business_id | product_id | entry_date | worker_id | array_agg | sum 
+-------------+------------+------------+-----------+-----------+-----
+(0 rows)
+
+ business_id | id 
+-------------+----
+(0 rows)
+
+ business_id | id 
+-------------+----
+(0 rows)
+
+ business_id | unknown_sizes 
+-------------+---------------
+(0 rows)
+
+ business_id | id | entry_date | product_id 
+-------------+----+------------+------------
+(0 rows)
+
+psql:tests/upgrade.sql:56: NOTICE:  Schedule, eligibility, snapshot, billing, stock, undo, demo and registration passed
+psql:tests/upgrade_roles.sql:32: NOTICE:  RLS, non-member, worker, dual membership and manager checks passed
+psql:tests/upgrade_roles.sql:55: NOTICE:  Voice refresh, move, offline quote, audit and balances passed
+psql:tests/upgrade_roles.sql:72: NOTICE:  Reassigned stop rejected on repeat, edit and undo
+psql:tests/upgrade_summary.sql:17: NOTICE:  Forecast, closing, vacation, reminder passed
+psql:tests/upgrade_transactions.sql:33: NOTICE:  Missing stock, cancellation, expired plan, partial order, repair, rollback, sold out and approval checks passed
+Last packet race passed
+ business_id | pending_without_items 
+-------------+-----------------------
+(0 rows)
+
+ business_id | legacy_approvals_needing_review 
+-------------+---------------------------------
+(0 rows)
+
+             business_id              | active_bills | total_paise 
+--------------------------------------+--------------+-------------
+ 7e0ad570-6317-4190-8c33-60c305dc8403 |            1 |       17000
+(1 row)
+
+ business_id | payments | total_paise 
+-------------+----------+-------------
+(0 rows)
+
+             business_id              | delivered_lines | packets 
+--------------------------------------+-----------------+---------
+ 7e0ad570-6317-4190-8c33-60c305dc8403 |               4 |       8
+ de4da65e-2b1d-49ee-86ad-82ac8621972e |               1 |       1
+(2 rows)
+
+             business_id              | customers 
+--------------------------------------+-----------
+ 24c89a1e-627c-463b-a6dc-bd71ef414b66 |         1
+ 7e0ad570-6317-4190-8c33-60c305dc8403 |         3
+ de4da65e-2b1d-49ee-86ad-82ac8621972e |         2
+(3 rows)
+
+             business_id              | plans | special_plans 
+--------------------------------------+-------+---------------
+ 24c89a1e-627c-463b-a6dc-bd71ef414b66 |     2 |             0
+ 7e0ad570-6317-4190-8c33-60c305dc8403 |     3 |             1
+ de4da65e-2b1d-49ee-86ad-82ac8621972e |     2 |             0
+(3 rows)
+
+             business_id              |    status     | stops 
+--------------------------------------+---------------+-------
+ 24c89a1e-627c-463b-a6dc-bd71ef414b66 | CUSTOMER_SKIP |     1
+ 7e0ad570-6317-4190-8c33-60c305dc8403 | DELIVERED     |     4
+ de4da65e-2b1d-49ee-86ad-82ac8621972e | DELIVERED     |     1
+ de4da65e-2b1d-49ee-86ad-82ac8621972e | PENDING       |     1
+(4 rows)
+
+             business_id              |  unit  | lines | quantity | sales_paise 
+--------------------------------------+--------+-------+----------+-------------
+ 7e0ad570-6317-4190-8c33-60c305dc8403 | packet |     4 |        8 |       37000
+ de4da65e-2b1d-49ee-86ad-82ac8621972e | packet |     1 |        1 |        4100
+(2 rows)
+
+             business_id              | status | bills | billed_paise 
+--------------------------------------+--------+-------+--------------
+ 7e0ad570-6317-4190-8c33-60c305dc8403 | ACTIVE |     1 |        17000
+(1 row)
+
+ business_id | payments | received_paise 
+-------------+----------+----------------
+(0 rows)
+
+             business_id              |              product_id              | allocations | available 
+--------------------------------------+--------------------------------------+-------------+-----------
+ 24c89a1e-627c-463b-a6dc-bd71ef414b66 | b80df442-775b-4b10-b1c0-5b5c43ba324a |           1 |         0
+ 24c89a1e-627c-463b-a6dc-bd71ef414b66 | d6cf8d4c-5a0f-46d6-9eed-ef0c75e61e5e |           1 |         2
+ 7e0ad570-6317-4190-8c33-60c305dc8403 | 335b2424-7d91-445b-846f-d12afacd633c |           1 |         1
+ de4da65e-2b1d-49ee-86ad-82ac8621972e | 3c2d6697-197c-4b36-8b04-3cefcf366ad2 |           1 |         1
+(4 rows)
+
+                      generate_route                       
+-----------------------------------------------------------
+ {"created": 2000, "reassigned": 0, "items_written": 2000}
+(1 row)
+
+Time: 310.884 ms
+                   generate_route                    
+-----------------------------------------------------
+ {"created": 0, "reassigned": 0, "items_written": 0}
+(1 row)
+
+Time: 180.140 ms
+ ?column? 
+----------
+        1
+(1 row)
+
+Time: 0.955 ms
+ ?column? 
+----------
+        1
+(1 row)
+
+Time: 4.030 ms
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..162.23 rows=101 width=20) (actual time=0.045..0.082 rows=101 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan using delivery_records_business_id_delivery_date_idx on delivery_records  (cost=0.29..171.85 rows=107 width=20) (actual time=0.044..0.072 rows=101 loops=1)
+         Index Cond: ((business_id = '682ba0ef-478c-47be-a1a3-cddef8cd17ef'::uuid) AND (delivery_date = ((now() AT TIME ZONE 'Asia/Kolkata'::text))::date))
+         Filter: (updated_at > (now() - '00:00:20'::interval))
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.128 ms
+ Execution Time: 0.096 ms
+(10 rows)
+
+Time: 0.527 ms
+                                      QUERY PLAN                                       
+---------------------------------------------------------------------------------------
+ Result  (cost=0.00..0.26 rows=1 width=32) (actual time=38.828..38.828 rows=1 loops=1)
+   Buffers: shared hit=1380
+ Planning Time: 0.008 ms
+ Execution Time: 38.838 ms
+(4 rows)
+
+Time: 39.136 ms
+Time: 1.073 ms
+waiting for server to shut down.... done
+server stopped

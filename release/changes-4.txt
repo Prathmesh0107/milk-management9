@@ -1,0 +1,15 @@
+M	PROGRESS.md
+M	src/components/Layout.tsx
+M	src/components/PriceList.tsx
+A	src/components/Sync.tsx
+M	src/lib/auth.tsx
+A	src/lib/offline.ts
+M	src/lib/upgrade.ts
+M	src/main.tsx
+M	src/pages/Deliveries.tsx
+M	src/pages/Stock.tsx
+A	src/test/membership.test.tsx
+A	supabase/migrations/015_access.sql
+A	supabase/tests/upgrade_roles.sql
+A	tests/offline.test.ts
+M	vite.config.ts

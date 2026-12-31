@@ -1,0 +1,16 @@
+M	PROGRESS.md
+M	src/components/PriceList.tsx
+A	src/components/RouteWindow.tsx
+M	src/lib/acctData.ts
+M	src/lib/balances.ts
+M	src/main.tsx
+M	src/pages/CustomerAccount.tsx
+M	src/pages/Customers.tsx
+M	src/pages/Dashboard.tsx
+M	src/pages/Deliveries.tsx
+M	src/pages/Messages.tsx
+M	src/pages/Products.tsx
+M	src/pages/Reports.tsx
+M	src/pages/Stock.tsx
+A	supabase/migrations/013_route_reads.sql
+A	supabase/tests/scale.sql
