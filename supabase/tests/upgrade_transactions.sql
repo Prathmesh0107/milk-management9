@@ -1,0 +1,44 @@
+set request.jwt.claim.sub='10000000-0000-0000-0000-000000000001';
+set role authenticated;
+do $$ declare b uuid:=create_business('Corrections','Owner'); p uuid; q uuid; c uuid; d uuid; first_plan uuid; sale jsonb; v jsonb;
+begin
+ insert into products(business_id,name,unit,packet_ml,price_paise) values(b,'A','packet',500,4100) returning id into p;
+ insert into products(business_id,name,unit,packet_ml,price_paise) values(b,'B','packet',1000,8100) returning id into q;
+ c:=register_route_customer(b,'{"name":"Test Example","address":"X","phone":"0","whatsapp":"0","billing_cycle":"monthly"}',p,2,ist_today(),null,null);
+ select id into d from delivery_records where customer_id=c;
+ select id into first_plan from customer_product_plans where customer_id=c;
+ sale:=jsonb_build_array(jsonb_build_object('product_id',p,'qty',2,'rate',4100,'unit','packet','packet_ml',500));
+ update businesses set require_stock=true where id=b;
+ begin perform save_delivery(d,0,'DELIVERED',sale);raise exception 'missing approved';exception when others then if sqlerrm not like 'Stock missing%' then raise;end if;end;
+ insert into stock_entries(business_id,product_id,entry_date,loaded_qty) values(b,p,ist_today(),2),(b,q,ist_today(),0);
+ update customer_product_plans set active=false where id=first_plan;
+ begin perform save_delivery(d,0,'DELIVERED',sale);raise exception 'expired accepted';exception when others then if sqlerrm not like 'Plan changed%' then raise;end if;end;
+ update customer_product_plans set active=true where id=first_plan;
+ perform schedule_plan(c,q,1,ist_today(),null,null,null);
+ v:=generate_route(b,ist_today());
+ assert v->>'items_written'='1';
+ begin perform save_delivery(d,0,'DELIVERED',sale);raise exception 'partial accepted';exception when others then if sqlerrm not like 'Plan changed%' then raise;end if;end;
+ v:=save_delivery(d,0,'DELIVERED',sale,null,'once');
+ assert v->'remaining'->>p::text='0';
+ begin perform save_delivery(d,1,'DELIVERED',jsonb_build_array(jsonb_build_object('product_id',q,'qty',1,'rate',8100)),null,'edit');
+ raise exception 'substitution oversold';exception when others then if sqlerrm not like 'Insufficient stock%' then raise;end if;end;
+ assert (select actual_qty=2 from delivery_items where delivery_id=d and product_id=p);
+ perform correct_delivery(d,1);
+ assert (select sum(actual_qty)=0 from delivery_items where delivery_id=d);
+ perform save_delivery(d,2,'DELIVERED',sale,null,'once');
+ perform save_delivery(d,3,'CUSTOMER_SKIP','[]',null,'edit');
+ assert (select sum(actual_qty)=0 from delivery_items where delivery_id=d);
+ begin update stock_entries set approved_negative=true where business_id=b;raise exception 'unreasoned override';exception when others then if sqlerrm not like '%reason%' then raise;end if;end;
+ raise notice 'Missing stock, cancellation, expired plan, partial order, repair, rollback, sold out and approval checks passed';
+end $$;
+reset role;
+-- Force a failure after the stop insert to prove the entire generation transaction aborts.
+create function fail_test_item() returns trigger language plpgsql as $$ begin raise exception 'forced interruption'; end $$;
+create trigger fail_test_item before insert on delivery_items for each row execute function fail_test_item();
+do $$ declare b uuid:=(select id from businesses where name='Corrections');
+begin
+ begin perform generate_route(b,ist_today()+1);raise exception 'did not fail';exception when others then if sqlerrm<>'forced interruption' then raise;end if;end;
+ assert not exists(select from delivery_records where business_id=b and delivery_date=ist_today()+1);
+end $$;
+drop trigger fail_test_item on delivery_items;
+drop function fail_test_item();
